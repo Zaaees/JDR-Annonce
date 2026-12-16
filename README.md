@@ -38,3 +38,11 @@ Bot Discord affichant en permanence un **Méga-Dashboard visuel** (généré en 
 - **Relance des retardataires** : Dans l'espace MJ, le bouton **🔔 Relancer les retardataires** mentionne uniquement les joueurs qui n'ont pas encore voté. Une seule relance reste visible à la fois (la précédente est remplacée) avec un délai minimum de 6 h entre deux relances.
 - **Compteur d'affluence** : Dans le panneau de vote, chaque jour affiche `(x/N)` : nombre de joueurs disponibles ce jour-là sur le total de la table.
 - **Votes simultanés sécurisés** : Les votes et actions MJ d'un même serveur sont traités l'un après l'autre (file d'attente), sans perte de vote ni doublon de message.
+
+## Route publique pour le widget
+
+- `GET /prochain-jdr` (lecture seule) renvoie la prochaine séance confirmée qui n'est pas encore terminée, tous serveurs confondus :
+  ```json
+  {"titre": "L'ODYSSÉE DES DRAGONS", "debut": "2026-12-20T20:30:00+01:00", "fin": "2026-12-21T00:30:00+01:00", "jeu": null, "lien": "https://discord.com/channels/<serveur>/<salon>/<message>"}
+  ```
+  ou `{"titre": null}` s'il n'y a aucune séance à venir. La fin est le début + 4 h (comme l'événement Discord), `jeu` vaut toujours `null` (le bot ne connaît pas le système de jeu), et `lien` pointe vers l'annonce de confirmation (à défaut, le tableau). Aucun token, pseudo ni identifiant de joueur n'est renvoyé.

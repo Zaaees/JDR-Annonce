@@ -23,6 +23,7 @@ const {
   getWeekDaysFromMonday
 } = require('./utils/dates');
 const { handleCropHttp } = require('./server/cropServer');
+const { handleNextSessionHttp } = require('./server/nextSession');
 const { logDiag, recentLogs } = require('./utils/diag');
 
 const token = process.env.DISCORD_TOKEN;
@@ -96,6 +97,10 @@ const server = http.createServer((req, res) => {
       lastRestProbe,
       recentLogs
     }, null, 2));
+    return;
+  }
+  // Route publique en lecture seule pour le widget Android : prochaine séance annoncée
+  if (handleNextSessionHttp(req, res)) {
     return;
   }
   if (handleCropHttp(req, res, client)) {
